@@ -13,8 +13,9 @@ def main [path?: string] {
     print "=== サマリー ==="
 
     let files = ls $target
-    let total_size = $files | where type == file | get size | math sum
-    let file_count = $files | where type == file | length
+    let file_list = $files | where type == file
+    let total_size = if ($file_list | is-empty) { 0b } else { $file_list | get size | math sum }
+    let file_count = $file_list | length
     let dir_count = $files | where type == dir | length
 
     print $"ファイル数: ($file_count)"
