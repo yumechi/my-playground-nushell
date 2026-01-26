@@ -2,6 +2,10 @@
 
 nushell を試すための実験用リポジトリです。
 
+## 使用技術
+
+- [nushell](https://www.nushell.sh/) - 新しいタイプのシェル (MIT License)
+
 ## 環境構築
 
 ### コンテナのビルド
@@ -70,5 +74,3 @@ ls | where size > 1kb | sort-by modified
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-nushell is also licensed under the [MIT License](https://github.com/nushell/nushell/blob/main/LICENSE).
