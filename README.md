@@ -2,6 +2,8 @@
 
 nushell を試すための実験用リポジトリです。
 
+> Note: これは個人の実験・学習用リポジトリです。コードの品質や動作は保証しません。
+
 ## 使用技術
 
 - [nushell](https://www.nushell.sh/) - 新しいタイプのシェル (MIT License)
