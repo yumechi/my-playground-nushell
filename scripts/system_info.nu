@@ -21,7 +21,7 @@ def main [] {
 
     print ""
     print "=== 環境変数 (一部) ==="
-    $env | select PATH HOME USER | transpose key value | table
+    $env | select PATH HOME PWD | transpose key value | table
 }
 
 main
