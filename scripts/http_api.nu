@@ -56,7 +56,7 @@ def main [] {
 
     # ローカルサーバーを起動
     let port = 8080
-    print $"--- ローカルサーバーを起動 (port: ($port)) ---"
+    print $"--- ローカルサーバーを起動 \(port: ($port)\) ---"
     start-local-server $port
     print "サーバー起動完了 (busybox httpd)"
     print ""
@@ -65,7 +65,7 @@ def main [] {
     try {
         # ユーザーデータを取得
         print "--- HTTP GET: ユーザー一覧を取得 ---"
-        let users = http get $"http://localhost:($port)/users.json"
+        let users = http get $"http://localhost:($port)/users.json" | from json
         $users | select id name username email | table
         print ""
 
@@ -82,7 +82,7 @@ def main [] {
 
         # 投稿データを取得
         print "--- HTTP GET: 投稿データを取得 ---"
-        let posts = http get $"http://localhost:($port)/posts.json"
+        let posts = http get $"http://localhost:($port)/posts.json" | from json
         print $"総投稿数: ($posts | length)"
         print ""
 
