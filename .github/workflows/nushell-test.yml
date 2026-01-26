@@ -27,6 +27,22 @@ jobs:
         run: |
           docker run --rm nushell-playground scripts/system_info.nu
 
+      - name: Run json_processing.nu
+        run: |
+          docker run --rm nushell-playground scripts/json_processing.nu
+
+      - name: Run csv_analysis.nu
+        run: |
+          docker run --rm nushell-playground scripts/csv_analysis.nu
+
+      - name: Run http_api.nu
+        run: |
+          docker run --rm nushell-playground scripts/http_api.nu
+
+      - name: Run data_pipeline.nu
+        run: |
+          docker run --rm nushell-playground scripts/data_pipeline.nu
+
       - name: Test interactive mode
         run: |
           docker run --rm nushell-playground -c "version"
