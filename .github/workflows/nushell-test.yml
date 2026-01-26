@@ -1,0 +1,40 @@
+name: Nushell Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to test'
+        required: true
+        default: 'main'
+        type: string
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Build container
+        run: |
+          docker build -t nushell-playground .
+
+      - name: Run hello.nu
+        run: |
+          docker run --rm nushell-playground scripts/hello.nu
+
+      - name: Run file_info.nu
+        run: |
+          docker run --rm nushell-playground scripts/file_info.nu
+
+      - name: Run system_info.nu
+        run: |
+          docker run --rm nushell-playground scripts/system_info.nu
+
+      - name: Test interactive mode
+        run: |
+          docker run --rm nushell-playground -c "version"
