@@ -10,6 +10,9 @@ nushell を試すための実験用リポジトリです。Podman を使用し�
 
 ```
 my-playground-nushell/
+├── .github/
+│   └── workflows/
+│       └── nushell-test.yml  # GitHub Actions ワークフロー
 ├── CLAUDE.md          # Claude Code 用ガイダンス
 ├── Containerfile      # Podman/Docker 用コンテナ定義
 ├── README.md          # プロジェクト説明
@@ -71,6 +74,16 @@ open data.csv
 # パイプライン処理
 ls | where size > 1kb | sort-by modified
 ```
+
+## GitHub Actions
+
+手動実行でスクリプトの動作確認ができます。
+
+1. GitHub リポジトリの「Actions」タブを開く
+2. 「Nushell Test」ワークフローを選択
+3. 「Run workflow」をクリック
+4. テストするブランチを入力（デフォルト: main）
+5. 「Run workflow」で実行
 
 ## 開発ガイドライン
 
