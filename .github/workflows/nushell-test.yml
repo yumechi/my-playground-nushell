@@ -21,7 +21,7 @@ jobs:
 
       - name: Build container
         run: |
-          docker build -t nushell-playground .
+          docker build -f Containerfile -t nushell-playground .
 
       - name: Run hello.nu
         run: |
