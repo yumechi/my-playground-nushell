@@ -16,4 +16,7 @@ RUN wget https://github.com/nushell/nushell/releases/download/0.101.0/nu-0.101.0
 
 WORKDIR /workspace
 
+# Copy sample scripts
+COPY scripts/ /workspace/scripts/
+
 ENTRYPOINT ["/usr/local/bin/nu"]

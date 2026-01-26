@@ -12,7 +12,11 @@ nushell を試すための実験用リポジトリです。Podman を使用し�
 my-playground-nushell/
 ├── CLAUDE.md          # Claude Code 用ガイダンス
 ├── Containerfile      # Podman/Docker 用コンテナ定義
-└── README.md          # プロジェクト説明
+├── README.md          # プロジェクト説明
+└── scripts/           # nushell サンプルスクリプト
+    ├── hello.nu       # 挨拶スクリプト
+    ├── file_info.nu   # ファイル情報表示
+    └── system_info.nu # システム情報表示
 ```
 
 ## 環境構築
@@ -35,7 +39,19 @@ podman run -it --rm nushell-playground
 podman run -it --rm -v $(pwd):/workspace:Z nushell-playground
 ```
 
-スクリプトを実行:
+サンプルスクリプトを実行:
+```bash
+# hello.nu を実行
+podman run --rm nushell-playground scripts/hello.nu
+
+# file_info.nu を実行
+podman run --rm nushell-playground scripts/file_info.nu
+
+# system_info.nu を実行
+podman run --rm nushell-playground scripts/system_info.nu
+```
+
+ローカルのスクリプトを実行:
 ```bash
 podman run --rm -v $(pwd):/workspace:Z nushell-playground /workspace/script.nu
 ```
@@ -59,4 +75,5 @@ ls | where size > 1kb | sort-by modified
 ## 開発ガイドライン
 
 - nushell スクリプトは `.nu` 拡張子を使用
+- サンプルスクリプトは `scripts/` フォルダに配置
 - 新しいスクリプトを追加した場合はプロジェクト構造を更新
