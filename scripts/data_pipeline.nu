@@ -5,7 +5,7 @@
 # エラーハンドリングを組み合わせた実践的な例
 
 # カスタム関数: 評価をスコアに変換
-def rating-to-score [rating: string] -> int {
+def rating-to-score [rating: string] {
     match $rating {
         "excellent" => 5
         "good" => 4
@@ -17,16 +17,18 @@ def rating-to-score [rating: string] -> int {
 }
 
 # カスタム関数: スコアを星評価に変換
-def score-to-stars [score: int] -> string {
-    "★" | str repeat $score | fill -c "☆" -w 5
+def score-to-stars [score: int] {
+    (0..<$score | each { '★' } | str join) | fill -c '☆' -w 5
 }
 
 # カスタム関数: パーセンテージバーを生成
-def progress-bar [value: float, max: float, width: int = 20] -> string {
+def progress-bar [value: float, max: float, width: int = 20] {
     let ratio = ($value / $max)
     let filled = (($ratio * $width) | math round | into int)
     let empty = $width - $filled
-    $"[("█" | str repeat $filled)("░" | str repeat $empty)] (($ratio * 100) | math round | into int)%"
+    let filled_str = (0..<$filled | each { '█' } | str join)
+    let empty_str = (0..<$empty | each { '░' } | str join)
+    $"[($filled_str)($empty_str)] (($ratio * 100) | math round | into int)%"
 }
 
 def main [] {
@@ -86,10 +88,7 @@ def main [] {
     print "--- パイプライン 3: 価格帯別の評価分布 ---"
     let price_analysis = $enriched
         | insert price_range { |row|
-            if $row.price < 5000 { "低価格 (〜5千円)" }
-            else if $row.price < 20000 { "中価格 (5千〜2万円)" }
-            else if $row.price < 50000 { "高価格 (2〜5万円)" }
-            else { "プレミアム (5万円〜)" }
+            if $row.price < 5000 { "低価格 (〜5千円)" } else if $row.price < 20000 { "中価格 (5千〜2万円)" } else if $row.price < 50000 { "高価格 (2〜5万円)" } else { "プレミアム (5万円〜)" }
         }
         | group-by price_range
         | transpose price_range items
@@ -152,7 +151,7 @@ def main [] {
     let all_scores = ($enriched | get score)
     print $"総製品数: ($enriched | length)"
     print $"平均スコア: ($all_scores | math avg | math round -p 2) / 5.0"
-    print $"高評価製品率 (4以上): (($enriched | where score >= 4 | length) / ($enriched | length) * 100 | math round)%"
+    print $"高評価製品率 \(4以上\): (($enriched | where score >= 4 | length) / ($enriched | length) * 100 | math round)%"
 }
 
 main
