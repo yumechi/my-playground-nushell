@@ -17,9 +17,13 @@ my-playground-nushell/
 ├── Containerfile      # Podman/Docker 用コンテナ定義
 ├── README.md          # プロジェクト説明
 └── scripts/           # nushell サンプルスクリプト
-    ├── hello.nu       # 挨拶スクリプト
-    ├── file_info.nu   # ファイル情報表示
-    └── system_info.nu # システム情報表示
+    ├── hello.nu           # 挨拶スクリプト
+    ├── file_info.nu       # ファイル情報表示
+    ├── system_info.nu     # システム情報表示
+    ├── json_processing.nu # JSON データ処理 (jq 不要)
+    ├── csv_analysis.nu    # CSV/テーブルデータ分析
+    ├── http_api.nu        # HTTP API 呼び出し
+    └── data_pipeline.nu   # データパイプライン処理
 ```
 
 ## 環境構築
@@ -90,3 +94,4 @@ ls | where size > 1kb | sort-by modified
 - nushell スクリプトは `.nu` 拡張子を使用
 - サンプルスクリプトは `scripts/` フォルダに配置
 - 新しいスクリプトを追加した場合はプロジェクト構造を更新
+- **scripts/ 内のファイルでは外部通信（HTTP リクエスト等）を禁止** - 外部サーバーへの影響を避けるため、モックデータを使用すること
